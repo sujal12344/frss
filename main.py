@@ -246,6 +246,12 @@ def display_review_metrics_charts(
             recall_data.append(recall if isinstance(recall, float) else 0)
             f1_data.append(f1_score if isinstance(f1_score, float) else 0)
 
+    dark_mode = st.session_state.get("ui_dark_mode", False)
+    chart_font = "#e8eef7" if dark_mode else "#0f1b22"
+    chart_tick = "#a8b4c9" if dark_mode else "#5b6b75"
+    chart_grid = "rgba(168, 180, 201, 0.12)" if dark_mode else "rgba(15, 27, 34, 0.12)"
+    chart_legend_bg = "rgba(18, 28, 47, 0.45)" if dark_mode else "rgba(234, 240, 247, 0.55)"
+
     col1, col2 = st.columns(2)
 
     # Chart 1: Model Confidence Levels
@@ -258,7 +264,7 @@ def display_review_metrics_charts(
                     go.Bar(
                         x=conf_df["model"],
                         y=conf_df["confidence"],
-                        marker_color="#3498db",
+                        marker_color="#6ce5da",
                         text=conf_df["confidence"].apply(lambda x: f"{x:.1f}%"),
                         textposition="auto",
                     )
@@ -271,6 +277,11 @@ def display_review_metrics_charts(
                 height=350,
                 showlegend=False,
                 hovermode="x unified",
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                font=dict(color=chart_font),
+                xaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
+                yaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
             )
             fig_conf.update_yaxes(range=[0, 100])
             st.plotly_chart(
@@ -287,25 +298,25 @@ def display_review_metrics_charts(
                         name="Accuracy",
                         x=model_names,
                         y=accuracy_data,
-                        marker_color="#2ecc71",
+                        marker_color="#2ec4b6",
                     ),
                     go.Bar(
                         name="Precision",
                         x=model_names,
                         y=precision_data,
-                        marker_color="#f39c12",
+                        marker_color="#45b7d1",
                     ),
                     go.Bar(
                         name="Recall",
                         x=model_names,
                         y=recall_data,
-                        marker_color="#9b59b6",
+                        marker_color="#a18cd1",
                     ),
                     go.Bar(
                         name="F1-Score",
                         x=model_names,
                         y=f1_data,
-                        marker_color="#e74c3c",
+                        marker_color="#ff8a8a",
                     ),
                 ]
             )
@@ -316,6 +327,12 @@ def display_review_metrics_charts(
                 barmode="group",
                 height=350,
                 hovermode="x unified",
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                font=dict(color=chart_font),
+                xaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
+                yaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
+                legend=dict(bgcolor=chart_legend_bg, font=dict(color=chart_font)),
             )
             fig_metrics.update_yaxes(range=[0, 1])
             st.plotly_chart(
@@ -339,7 +356,7 @@ def display_review_metrics_charts(
                     go.Bar(
                         x=time_df["model"],
                         y=time_df["time"],
-                        marker_color="#e67e22",
+                        marker_color="#4facfe",
                         text=time_df["time"].apply(lambda x: f"{x:.2f}ms"),
                         textposition="auto",
                     )
@@ -352,6 +369,11 @@ def display_review_metrics_charts(
                 height=300,
                 showlegend=False,
                 hovermode="x unified",
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                font=dict(color=chart_font),
+                xaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
+                yaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
             )
             st.plotly_chart(
                 fig_time, use_container_width=True, key=f"{key_prefix}_time"
@@ -863,11 +885,20 @@ with tab2:
                         ]
                     )
 
+                    dark_mode = st.session_state.get("ui_dark_mode", False)
+                    chart_font = "#e8eef7" if dark_mode else "#0f1b22"
+                    chart_tick = "#a8b4c9" if dark_mode else "#5b6b75"
+                    chart_grid = "rgba(168, 180, 201, 0.12)" if dark_mode else "rgba(15, 27, 34, 0.12)"
                     fig.update_layout(
                         title="Review Distribution",
                         xaxis_title="Review Type",
                         yaxis_title="Count",
                         height=400,
+                        paper_bgcolor="rgba(0,0,0,0)",
+                        plot_bgcolor="rgba(0,0,0,0)",
+                        font=dict(color=chart_font),
+                        xaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
+                        yaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
                     )
 
                     st.plotly_chart(fig, use_container_width=True)
@@ -1507,6 +1538,11 @@ if "df_results" in st.session_state and not fetch_btn:
         xaxis_title="Review Type",
         yaxis_title="Count",
         height=400,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(18, 28, 47, 0.45)",
+        font=dict(color="#e8eef7"),
+        xaxis=dict(gridcolor="rgba(168, 180, 201, 0.12)", tickfont=dict(color="#a8b4c9")),
+        yaxis=dict(gridcolor="rgba(168, 180, 201, 0.12)", tickfont=dict(color="#a8b4c9")),
     )
 
     st.plotly_chart(fig, use_container_width=True)
@@ -1669,6 +1705,11 @@ if "df_walmart_results" in st.session_state and not fetch_walmart_btn:
         xaxis_title="Review Type",
         yaxis_title="Count",
         height=400,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(18, 28, 47, 0.45)",
+        font=dict(color="#e8eef7"),
+        xaxis=dict(gridcolor="rgba(168, 180, 201, 0.12)", tickfont=dict(color="#a8b4c9")),
+        yaxis=dict(gridcolor="rgba(168, 180, 201, 0.12)", tickfont=dict(color="#a8b4c9")),
     )
 
     st.plotly_chart(fig, use_container_width=True)

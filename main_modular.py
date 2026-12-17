@@ -96,49 +96,61 @@ __THEME_VARS__
             }
 
             .theme-toggle-wrap {
-                margin-bottom: 0.35rem;
-            }
-
-            /* ===== DARK MODE TOGGLE STYLING ===== */
-            .theme-toggle-wrap {
-                display: flex;
-                justify-content: flex-end;
-                align-items: center;
-                margin-bottom: 0.35rem;
-            }
-
-            .theme-toggle-wrap [data-testid="stToggle"] {
-                background: linear-gradient(135deg, var(--card) 0%, rgba(255,255,255,0.08) 100%);
+                margin-bottom: 1rem;
+                padding: 0.5rem;
+                border-radius: 12px;
+                background: linear-gradient(135deg, var(--card) 0%, rgba(255,255,255,0.05) 100%);
                 border: 1.5px solid var(--border);
-                border-radius: 999px;
-                padding: 0.3rem 1rem 0.35rem;
-                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255,255,255,0.2);
-                backdrop-filter: blur(12px);
-                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            }
-
-            .theme-toggle-wrap [data-testid="stToggle"]:hover {
-                border-color: var(--primary);
-                box-shadow: 0 12px 32px rgba(10, 165, 161, 0.15), inset 0 1px 0 rgba(255,255,255,0.3);
-                transform: translateY(-2px);
             }
 
             .theme-toggle-wrap [data-testid="stToggle"] label {
                 font-size: 0.9rem;
                 font-weight: 600;
-                color: var(--fg);
-                margin: 0;
-                letter-spacing: 0.3px;
+                color: var(--fg) !important;
             }
 
             .theme-toggle-wrap [data-testid="stToggle"] span {
                 color: var(--fg) !important;
             }
 
-            /* ===== LIGHT MODE SPECIFIC: Make toggle text visible ===== */
-            .stApp[data-theme="light"] .theme-toggle-wrap [data-testid="stToggle"] label,
-            .stApp[data-theme="light"] .theme-toggle-wrap [data-testid="stToggle"] span {
-                color: #0f1b22 !important;
+            /* ===== CHART TRANSPARENT BACKGROUNDS ===== */
+            .js-plotly-plot,
+            .js-plotly-plot .plotly,
+            .js-plotly-plot .plotly .main-svg,
+            .js-plotly-plot .plotly .modebar,
+            .stPlotlyChart,
+            .stPlotlyChart > div,
+            .stPlotlyChart > div > div {
+                background: transparent !important;
+            }
+
+            .js-plotly-plot .plotly .bg {
+                fill: transparent !important;
+            }
+
+            /* ===== SIDEBAR DROPDOWN STYLING ===== */
+            section[data-testid="stSidebar"] div[data-baseweb="select"] {
+                background: var(--card) !important;
+                border-color: var(--border) !important;
+            }
+
+            section[data-testid="stSidebar"] div[data-baseweb="select"] input,
+            section[data-testid="stSidebar"] div[data-baseweb="select"] [role="combobox"] {
+                color: var(--fg) !important;
+            }
+
+            section[data-testid="stSidebar"] div[data-baseweb="select"] [role="listbox"] {
+                background: var(--card) !important;
+                border-color: var(--border) !important;
+            }
+
+            section[data-testid="stSidebar"] div[data-baseweb="select"] [role="option"] {
+                color: var(--fg) !important;
+                background: var(--card) !important;
+            }
+
+            section[data-testid="stSidebar"] div[data-baseweb="select"] [role="option"]:hover {
+                background: var(--bg-soft) !important;
             }
 
             .app-title {
@@ -433,49 +445,9 @@ __THEME_VARS__
         st.markdown(
             """
             <style>
-                div[data-testid="stToggle"],
-                div[data-testid="stToggle"] * {
-                    color: #ffffff !important;
-                }
-
-                div[data-testid="stWidgetLabel"],
-                div[data-testid="stWidgetLabel"] label,
-                label[data-testid="stWidgetLabel"],
-                section[data-testid="stSidebar"] * {
-                    color: #ffffff !important;
-                }
-
-                section[data-testid="stSidebar"] .stCheckbox label,
-                section[data-testid="stSidebar"] .stSelectbox label,
-                section[data-testid="stSidebar"] .stTextInput label,
-                section[data-testid="stSidebar"] .stTextArea label,
-                section[data-testid="stSidebar"] .stMarkdown,
-                section[data-testid="stSidebar"] .stCaption,
-                section[data-testid="stSidebar"] .stInfo,
-                section[data-testid="stSidebar"] .stInfo * {
-                    color: #ffffff !important;
-                }
-
-                section[data-testid="stSidebar"] div[data-baseweb="select"],
-                section[data-testid="stSidebar"] div[data-baseweb="select"] * {
-                    color: #000000 !important;
-                }
-
-                textarea,
-                input,
-                div[data-baseweb="select"] input,
-                div[data-baseweb="select"] [role="combobox"] {
-                    color: #000000 !important;
-                }
-
-                textarea::placeholder,
-                input::placeholder {
-                    color: rgba(0, 0, 0, 0.5) !important;
-                }
-
-                div[data-testid="stTextArea"] label,
-                div[data-testid="stTextInput"] label {
-                    color: #ffffff !important;
+                .theme-toggle-wrap [data-testid="stToggle"] label,
+                .theme-toggle-wrap [data-testid="stToggle"] span {
+                    color: #e8eef7 !important;
                 }
             </style>
             """,
@@ -485,91 +457,164 @@ __THEME_VARS__
         st.markdown(
             """
             <style>
-                /* ===== ABSOLUTE LIGHT MODE OVERRIDES ===== */
+                /* AGGRESSIVE LIGHT MODE OVERRIDES */
                 
-                /* Container level */
-                .theme-toggle-wrap {
-                    color: #0f1b22 !important;
+                /* Force all text to be visible gray */
+                * {
+                    color-scheme: light !important;
                 }
                 
-                /* All text inside toggle */
-                .theme-toggle-wrap,
-                .theme-toggle-wrap *,
-                .theme-toggle-wrap div,
-                .theme-toggle-wrap label,
-                .theme-toggle-wrap span {
-                    color: #0f1b22 !important;
-                    fill: #0f1b22 !important;
-                }
-                
-                /* Toggle specific overrides */
-                .theme-toggle-wrap [data-testid="stToggle"],
-                div[data-testid="stToggle"] {
-                    background: linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(245,248,252,0.95) 100%) !important;
-                    border: 1.5px solid #d6e0ea !important;
-                }
-
+                /* Theme toggle styling - light mode */
                 .theme-toggle-wrap [data-testid="stToggle"] label,
-                div[data-testid="stToggle"] label,
-                [data-testid="stToggle"] label {
-                    color: #0f1b22 !important;
-                    font-weight: 900 !important;
-                    visibility: visible !important;
-                    opacity: 1 !important;
-                }
-
-                .theme-toggle-wrap [data-testid="stToggle"] span,
-                div[data-testid="stToggle"] span,
-                [data-testid="stToggle"] span {
-                    color: #0f1b22 !important;
-                    font-weight: 800 !important;
-                    visibility: visible !important;
-                    opacity: 1 !important;
+                .theme-toggle-wrap [data-testid="stToggle"] span {
+                    color: #5b6b75 !important;
                 }
                 
-                /* Widget labels */
-                div[data-testid="stWidgetLabel"],
-                div[data-testid="stWidgetLabel"] label,
-                div[data-testid="stWidgetLabel"] span,
-                label[data-testid="stWidgetLabel"] {
-                    color: #0f1b22 !important;
-                    font-weight: 600 !important;
+                /* Toggle switch track and thumb - light mode */
+                .theme-toggle-wrap [data-testid="stToggle"] [role="switch"] {
+                    background-color: #d6e0ea !important;
+                }
+                
+                .theme-toggle-wrap [data-testid="stToggle"] [role="switch"][aria-checked="true"] {
+                    background-color: #2ec4b6 !important;
                 }
 
-                /* Input elements styling */
-                textarea,
-                input,
+                /* Checkboxes - light mode */
+                .stCheckbox [data-testid="stCheckbox"] > div:first-child,
+                section[data-testid="stSidebar"] .stCheckbox [data-testid="stCheckbox"] > div:first-child {
+                    background-color: #ffffff !important;
+                    border: 2px solid #d6e0ea !important;
+                }
+                
+                .stCheckbox [data-testid="stCheckbox"][aria-checked="true"] > div:first-child,
+                section[data-testid="stSidebar"] .stCheckbox [data-testid="stCheckbox"][aria-checked="true"] > div:first-child {
+                    background-color: #2ec4b6 !important;
+                    border-color: #2ec4b6 !important;
+                }
+
+                /* Sidebar background and text */
+                section[data-testid="stSidebar"],
+                section[data-testid="stSidebar"] > div,
+                section[data-testid="stSidebar"] > div > div {
+                    background: #ffffff !important;
+                }
+                
+                section[data-testid="stSidebar"] * {
+                    color: #5b6b75 !important;
+                }
+                
+                /* Specific sidebar elements */
+                section[data-testid="stSidebar"] h1,
+                section[data-testid="stSidebar"] h2,
+                section[data-testid="stSidebar"] h3,
+                section[data-testid="stSidebar"] p,
+                section[data-testid="stSidebar"] span,
+                section[data-testid="stSidebar"] label,
+                section[data-testid="stSidebar"] .stMarkdown,
+                section[data-testid="stSidebar"] .stCheckbox label,
+                section[data-testid="stSidebar"] .stSelectbox label,
+                section[data-testid="stSidebar"] .stInfo,
+                section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] {
+                    color: #5b6b75 !important;
+                }
+
+                /* GLOBAL DROPDOWN OVERRIDES - Force white bg */
+                div[data-baseweb="select"],
+                div[data-baseweb="select"] > div,
                 div[data-baseweb="select"] input,
                 div[data-baseweb="select"] [role="combobox"] {
                     background: #ffffff !important;
-                    color: #0f1b22 !important;
-                    border-color: #d6e0ea !important;
+                    color: #5b6b75 !important;
+                }
+                
+                /* Dropdown popup menu - GLOBAL */
+                div[data-baseweb="popover"],
+                div[data-baseweb="popover"] *,
+                div[data-baseweb="select"] [role="listbox"],
+                div[data-baseweb="select"] [role="listbox"] * {
+                    background: #ffffff !important;
+                }
+                
+                /* Dropdown options */
+                div[data-baseweb="select"] [role="option"],
+                div[data-baseweb="popover"] [role="option"] {
+                    color: #5b6b75 !important;
+                    background: #ffffff !important;
+                }
+                
+                div[data-baseweb="select"] [role="option"]:hover,
+                div[data-baseweb="popover"] [role="option"]:hover {
+                    background: #f5f8fc !important;
                 }
 
-                textarea::placeholder,
-                input::placeholder {
-                    color: rgba(91, 107, 117, 0.8) !important;
+                /* Metrics */
+                .stMetric,
+                .stMetric * {
+                    color: #5b6b75 !important;
                 }
 
-                /* Sidebar text colors - ensure visible */
-                section[data-testid="stSidebar"] label,
-                section[data-testid="stSidebar"] span,
-                section[data-testid="stSidebar"] .stMarkdown,
-                section[data-testid="stSidebar"] .stCaption,
-                section[data-testid="stSidebar"] .stInfo,
-                section[data-testid="stSidebar"] .stCheckbox label,
-                section[data-testid="stSidebar"] .stSelectbox label {
-                    color: #0f1b22 !important;
-                    visibility: visible !important;
-                    opacity: 1 !important;
+                /* DataFrames - FORCE WHITE BG WITH BLACK TEXT */
+                /* Target the outer container */
+                [data-testid="stDataFrame"],
+                div[data-testid="stDataFrame"],
+                [data-testid="stDataFrame"].stDataFrame {
+                    background-color: #ffffff !important;
+                    color: #000000 !important;
                 }
-
-                div[data-testid="stTextArea"] label,
-                div[data-testid="stTextInput"] label,
-                .stTextArea label,
-                .stTextInput label {
-                    color: #0f1b22 !important;
-                    font-weight: 600 !important;
+                
+                /* Target inner container elements - cascade down */
+                [data-testid="stDataFrame"] div,
+                [data-testid="stDataFrame"] span,
+                [data-testid="stDataFrame"] p {
+                    background-color: #ffffff !important;
+                    color: #000000 !important;
+                }
+                
+                /* Target table structure */
+                [data-testid="stDataFrame"] table,
+                [data-testid="stDataFrame"] thead,
+                [data-testid="stDataFrame"] tbody,
+                [data-testid="stDataFrame"] tr,
+                [data-testid="stDataFrame"] td,
+                [data-testid="stDataFrame"] th {
+                    background-color: #ffffff !important;
+                    color: #000000 !important;
+                    border-color: #cccccc !important;
+                }
+                
+                /* Headers slightly different */
+                [data-testid="stDataFrame"] th,
+                [data-testid="stDataFrame"] thead tr {
+                    background-color: #f0f0f0 !important;
+                    color: #000000 !important;
+                    font-weight: bold !important;
+                }
+                
+                /* Target any canvas or svg elements */
+                [data-testid="stDataFrame"] canvas,
+                [data-testid="stDataFrame"] svg {
+                    background-color: #ffffff !important;
+                }
+                
+                /* st.table styling for light mode */
+                .stTable,
+                .stTable > div,
+                div[data-testid="stTable"] {
+                    background-color: #ffffff !important;
+                    color: #000000 !important;
+                }
+                
+                .stTable table,
+                .stTable th,
+                .stTable td {
+                    background-color: #ffffff !important;
+                    color: #000000 !important;
+                    border-color: #cccccc !important;
+                }
+                
+                .stTable th {
+                    background-color: #f0f0f0 !important;
+                    font-weight: bold !important;
                 }
             </style>
             """,
@@ -593,17 +638,15 @@ def get_active_theme() -> bool:
 
 
 def render_theme_toggle() -> bool:
-    """Render theme toggle at top-right and return current dark mode state."""
+    """Render theme toggle in sidebar and return current dark mode state."""
     # Initialize session state if not already set
     if "ui_dark_mode" not in st.session_state:
-        st.session_state["ui_dark_mode"] = True  # Default: light mode
+        st.session_state["ui_dark_mode"] = False  # Default: dark mode
 
-    _, right_col = st.columns([0.82, 0.18])
-    with right_col:
+    with st.sidebar:
         st.markdown("<div class='theme-toggle-wrap'>", unsafe_allow_html=True)
-        # Toggle uses session_state directly - persists across page changes
         dark_mode = st.toggle(
-            "Dark Mode", value=st.session_state["ui_dark_mode"], key="ui_dark_mode"
+            "🌙 Dark Mode", value=st.session_state["ui_dark_mode"], key="ui_dark_mode"
         )
         st.markdown("</div>", unsafe_allow_html=True)
 
@@ -852,7 +895,7 @@ def show_footer() -> None:
 def main() -> None:
     """Main application entry point."""
     initialize_app()
-    dark_mode = True
+    dark_mode = render_theme_toggle()
     apply_global_styles(dark_mode)
 
     current_page = get_active_page()

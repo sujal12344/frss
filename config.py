@@ -91,14 +91,14 @@ TRUST_LEVELS = {
 # ==================== COLORS ====================
 
 COLORS = {
-    "genuine": "#2ecc71",
-    "fake": "#e74c3c",
-    "confidence": "#3498db",
-    "accuracy": "#2ecc71",
-    "precision": "#f39c12",
-    "recall": "#9b59b6",
-    "f1_score": "#e74c3c",
-    "time": "#e67e22",
+    "genuine": "#2ec4b6",
+    "fake": "#ff6b6b",
+    "confidence": "#6ce5da",
+    "accuracy": "#2ec4b6",
+    "precision": "#45b7d1",
+    "recall": "#a18cd1",
+    "f1_score": "#ff8a8a",
+    "time": "#4facfe",
 }
 
 # ==================== CHART SETTINGS ====================

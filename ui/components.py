@@ -62,7 +62,12 @@ def display_metrics_table(
 
     if table_data:
         df_metrics = pd.DataFrame(table_data)
-        st.dataframe(df_metrics, use_container_width=True, hide_index=True)
+        # Use st.table for better CSS control in light mode
+        dark_mode = st.session_state.get("ui_dark_mode", False)
+        if dark_mode:
+            st.dataframe(df_metrics, use_container_width=True, hide_index=True)
+        else:
+            st.table(df_metrics)
     else:
         st.info("No metrics available")
 
@@ -121,6 +126,12 @@ def display_review_metrics_charts(
             recall_data.append(recall if isinstance(recall, float) else 0)
             f1_data.append(f1_score if isinstance(f1_score, float) else 0)
 
+    dark_mode = st.session_state.get("ui_dark_mode", False)
+    chart_font = "#e8eef7" if dark_mode else "#0f1b22"
+    chart_tick = "#a8b4c9" if dark_mode else "#5b6b75"
+    chart_grid = "rgba(168, 180, 201, 0.12)" if dark_mode else "rgba(15, 27, 34, 0.12)"
+    chart_legend_bg = "rgba(18, 28, 47, 0.45)" if dark_mode else "rgba(234, 240, 247, 0.55)"
+
     col1, col2 = st.columns(2)
 
     # Chart 1: Model Confidence Levels
@@ -146,6 +157,11 @@ def display_review_metrics_charts(
                 height=350,
                 showlegend=False,
                 hovermode="x unified",
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                font=dict(color=chart_font),
+                xaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
+                yaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
             )
             fig_conf.update_yaxes(range=[0, 100])
             st.plotly_chart(
@@ -191,6 +207,12 @@ def display_review_metrics_charts(
                 barmode="group",
                 height=350,
                 hovermode="x unified",
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                font=dict(color=chart_font),
+                xaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
+                yaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
+                legend=dict(bgcolor=chart_legend_bg, font=dict(color=chart_font)),
             )
             fig_metrics.update_yaxes(range=[0, 1])
             st.plotly_chart(
@@ -227,6 +249,11 @@ def display_review_metrics_charts(
                 height=300,
                 showlegend=False,
                 hovermode="x unified",
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                font=dict(color=chart_font),
+                xaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
+                yaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
             )
             st.plotly_chart(
                 fig_time, use_container_width=True, key=f"{key_prefix}_time"
@@ -241,6 +268,11 @@ def display_distribution_chart(genuine_count: int, fake_count: int) -> None:
         genuine_count: Number of genuine reviews
         fake_count: Number of fake reviews
     """
+    dark_mode = st.session_state.get("ui_dark_mode", False)
+    chart_font = "#e8eef7" if dark_mode else "#0f1b22"
+    chart_tick = "#a8b4c9" if dark_mode else "#5b6b75"
+    chart_grid = "rgba(168, 180, 201, 0.12)" if dark_mode else "rgba(15, 27, 34, 0.12)"
+
     total = genuine_count + fake_count
     genuine_pct = (genuine_count / total * 100) if total > 0 else 0
     fake_pct = (fake_count / total * 100) if total > 0 else 0
@@ -265,6 +297,11 @@ def display_distribution_chart(genuine_count: int, fake_count: int) -> None:
         xaxis_title="Review Type",
         yaxis_title="Count",
         height=400,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color=chart_font),
+        xaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
+        yaxis=dict(gridcolor=chart_grid, tickfont=dict(color=chart_tick)),
     )
 
     st.plotly_chart(fig, use_container_width=True)
@@ -306,7 +343,9 @@ def display_summary_metrics(
             f"<h3 style='text-align: center;'>{trust_level['label']}</h3>",
             unsafe_allow_html=True,
         )
+        dark_mode = st.session_state.get("ui_dark_mode", False)
+        label_color = "#a8b4c9" if dark_mode else "#5b6b75"
         st.markdown(
-            f"<p style='text-align: center; font-size: 12px; color: #666;'>Authenticity Rating</p>",
+            f"<p style='text-align: center; font-size: 12px; color: {label_color};'>Authenticity Rating</p>",
             unsafe_allow_html=True,
         )
